@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Henry Kumah — DevOps Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #050F2C;
+      --blue-mid: #0A2463;
+      --blue: #1251B5;
+      --blue-bright: #2979FF;
+      --blue-light: #5B9BFF;
+      --cyan: #00D9FF;
+      --white: #FFFFFF;
+      --off-white: #F0F4FF;
+      --text: #1A2240;
+      --text-muted: #5A6785;
+      --border: rgba(41, 121, 255, 0.15);
+      --card-bg: rgba(255,255,255,0.97);
+      --shadow: 0 4px 32px rgba(18, 81, 181, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Fraunces', Georgia, serif;
+      background: var(--off-white);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ─── BACKGROUND ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 0%, rgba(41,121,255,0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 100%, rgba(0,217,255,0.07) 0%, transparent 60%),
+        var(--off-white);
+      z-index: -1;
+    }
+
+    /* ─── LAYOUT ─── */
+    .page {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ─── HEADER ─── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue-mid) 55%, #0D3580 100%);
+      border-radius: 20px;
+      padding: 52px 56px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(5, 15, 44, 0.35);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(41,121,255,0.25) 0%, transparent 70%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: 30%;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,217,255,0.12) 0%, transparent 70%);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-name {
+      font-family: 'Clash Display', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 28px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+
+    .contact-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: rgba(255,255,255,0.85);
+      font-family: 'Fraunces', serif;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 5px 12px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 40px;
+      transition: all 0.25s ease;
+    }
+    .contact-chip:hover {
+      background: rgba(41,121,255,0.3);
+      border-color: var(--blue-light);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .contact-chip svg { flex-shrink: 0; }
+
+    .hero-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 3px solid var(--cyan);
+      box-shadow: 0 0 0 6px rgba(0,217,255,0.15), 0 16px 40px rgba(0,0,0,0.3);
+      justify-self: end;
+    }
+
+    /* ─── SECTION ─── */
+    .section {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 36px 40px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section:nth-child(2) { animation-delay: 0.05s; }
+    .section:nth-child(3) { animation-delay: 0.10s; }
+    .section:nth-child(4) { animation-delay: 0.15s; }
+    .section:nth-child(5) { animation-delay: 0.20s; }
+    .section:nth-child(6) { animation-delay: 0.25s; }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    /* ─── SUMMARY ─── */
+    .summary-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--text);
+      padding: 22px 24px;
+      background: linear-gradient(135deg, rgba(41,121,255,0.04), rgba(0,217,255,0.04));
+      border-left: 4px solid var(--blue-bright);
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+    }
+
+    /* ─── ACHIEVEMENTS ─── */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .achievement-card {
+      padding: 20px 22px;
+      background: linear-gradient(135deg, rgba(41,121,255,0.03), rgba(0,217,255,0.03));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .achievement-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(180deg, var(--blue-bright), var(--cyan));
+      border-radius: 3px 0 0 3px;
+    }
+    .achievement-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(41,121,255,0.12);
+      border-color: rgba(41,121,255,0.3);
+    }
+
+    .achievement-card h4 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+
+    .achievement-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── SKILLS ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-category {
+      padding: 22px;
+      background: var(--off-white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+    }
+    .skill-category:hover {
+      border-color: rgba(41,121,255,0.25);
+      box-shadow: 0 6px 20px rgba(41,121,255,0.08);
+    }
+
+    .skill-category h3 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--blue);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: white;
+      color: var(--blue-mid);
+      border: 1px solid rgba(41,121,255,0.2);
+      transition: all 0.2s ease;
+      cursor: default;
+    }
+    .skill-tag:hover {
+      background: var(--blue-bright);
+      color: white;
+      border-color: var(--blue-bright);
+      transform: scale(1.05);
+    }
+
+    /* ─── EDUCATION ─── */
+    .edu-item {
+      display: flex;
+      gap: 20px;
+      padding: 18px 20px;
+      background: var(--off-white);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .edu-item:hover {
+      border-color: rgba(41,121,255,0.3);
+      box-shadow: 0 4px 16px rgba(41,121,255,0.07);
+    }
+
+    .edu-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--blue-bright), var(--cyan));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .edu-item h3 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+    .edu-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── INTERESTS ─── */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .interest-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--off-white);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text);
+      font-family: 'Fraunces', serif;
+      transition: all 0.2s ease;
+    }
+    .interest-item:hover {
+      background: linear-gradient(135deg, rgba(41,121,255,0.06), rgba(0,217,255,0.06));
+      border-color: rgba(41,121,255,0.25);
+    }
+    .interest-icon { font-size: 1.2rem; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      text-align: center;
+      padding-top: 40px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .social-link {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue-mid);
+      color: white;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .social-link:hover {
+      background: var(--blue-bright);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(41,121,255,0.35);
+    }
+
+    .footer-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 680px) {
+      .hero { padding: 36px 28px; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-photo { width: 110px; height: 110px; justify-self: start; order: -1; }
+      .section { padding: 28px 22px; }
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body::before { display: none; }
+      .social-links { display: none; }
+      .section { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ── HERO ── -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div>
+          <p class="hero-title">DevOps Engineer</p>
+          <h1 class="hero-name">Henry Kumah</h1>
+          <div class="contact-row">
+            <a href="mailto:henrykum088@gmail.com" class="contact-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+              henrykum088@gmail.com
+            </a>
+            <span class="contact-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Belgrade, Serbia
+            </span>
+            <a href="https://www.linkedin.com/in/henry-kumah/" target="_blank" class="contact-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/henrykum23" target="_blank" class="contact-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <img src="./images/WhatsApp Image 2025-06-30 at 08.29.17_1b95360e.jpg" alt="Henry Kumah" class="hero-photo">
+      </div>
+    </header>
+
+    <!-- ── SUMMARY ── -->
+    <section class="section">
+      <p class="section-label">About Me</p>
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary-text">
+        Results-driven DevOps Engineer with 4+ years of experience transforming cloud infrastructure and software delivery processes. Proven track record in architecting scalable CI/CD pipelines, optimizing cloud costs, and leading successful platform migrations. Passionate about automation, security, and continuous improvement in cloud-native environments.
+      </p>
+    </section>
+
+    <!-- ── ACHIEVEMENTS ── -->
+    <section class="section">
+      <p class="section-label">Impact</p>
+      <h2 class="section-title">Key Achievements</h2>
+      <div class="achievements-grid">
+        <div class="achievement-card">
+          <h4>☁️ Cloud Migration Leadership</h4>
+          <p>Successfully transitioned enterprise infrastructure from on-premises to cloud, ensuring seamless operations and improved scalability.</p>
+        </div>
+        <div class="achievement-card">
+          <h4>🚀 CI/CD Architecture</h4>
+          <p>Designed and implemented robust, scalable CI/CD pipelines that accelerated deployment frequency by streamlining development workflows.</p>
+        </div>
+        <div class="achievement-card">
+          <h4>💰 Cost Optimization</h4>
+          <p>Achieved significant cloud cost savings through strategic resource optimization and efficient architecture design.</p>
+        </div>
+        <div class="achievement-card">
+          <h4>🔒 Security Implementation</h4>
+          <p>Secured infrastructure and applications with comprehensive security audits, reporting, and best practices implementation.</p>
+        </div>
+        <div class="achievement-card">
+          <h4>🏗️ Infrastructure as Code</h4>
+          <p>Codified entire infrastructure using Terraform, enabling consistent, repeatable, and version-controlled deployments.</p>
+        </div>
+        <div class="achievement-card">
+          <h4>🔄 Platform Transitions</h4>
+          <p>Led critical application migrations between platforms, optimizing performance and ensuring zero-downtime transitions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SKILLS ── -->
+    <section class="section">
+      <p class="section-label">Expertise</p>
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Cloud & Infrastructure</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">AWS</span>
+            <span class="skill-tag">Terraform</span>
+            <span class="skill-tag">CloudFormation</span>
+            <span class="skill-tag">Kubernetes</span>
+            <span class="skill-tag">ECS</span>
+            <span class="skill-tag">Lambda</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Development & Scripting</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Bash</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">HTML/CSS</span>
+            <span class="skill-tag">Git</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>CI/CD & Automation</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Jenkins</span>
+            <span class="skill-tag">GitLab CI</span>
+            <span class="skill-tag">GitHub Actions</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">YAML</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Databases</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">PostgreSQL</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">MSSQL</span>
+            <span class="skill-tag">DynamoDB</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Testing & Quality</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Selenium</span>
+            <span class="skill-tag">SonarQube</span>
+            <span class="skill-tag">Security Audits</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Deployment Platforms</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Kubernetes</span>
+            <span class="skill-tag">ECS</span>
+            <span class="skill-tag">Elastic Beanstalk</span>
+            <span class="skill-tag">Lambda</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── EDUCATION ── -->
+    <section class="section">
+      <p class="section-label">Background</p>
+      <h2 class="section-title">Education</h2>
+      <div class="edu-item">
+        <div class="edu-icon">🎓</div>
+        <div>
+          <h3>Master's in Economics</h3>
+          <p>University of Kragujevac, Serbia</p>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-icon">📘</div>
+        <div>
+          <h3>Bachelor of Science in Financial Management</h3>
+          <p>Pentecost University College, Ghana</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── INTERESTS ── -->
+    <section class="section">
+      <p class="section-label">Passions</p>
+      <h2 class="section-title">Professional Interests</h2>
+      <div class="interests-grid">
+        <div class="interest-item"><span class="interest-icon">📚</span> Lifelong Learning</div>
+        <div class="interest-item"><span class="interest-icon">👥</span> Mentorship & Leadership</div>
+        <div class="interest-item"><span class="interest-icon">🔐</span> Cloud Security</div>
+        <div class="interest-item"><span class="interest-icon">⚙️</span> Automation & CI/CD</div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+      <div class="social-links">
+        <a href="https://github.com/henrykum23" class="social-link" target="_blank" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/henry-kumah/" class="social-link" target="_blank" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="mailto:henrykum088@gmail.com" class="social-link" aria-label="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        </a>
+      </div>
+      <p class="footer-text">© 2025 Henry Kumah · DevOps Engineer · Belgrade, Serbia</p>
+    </footer>
+
+  </div>
+</body>
+</html>
